@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #0e1116;
+    color: #fafaf7;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(248, 167, 26, 0.35);
+    color: #fafaf7;
+  }
+
+  /* Scrollbar dark */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0e1116;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #252b35;
+    border-radius: 999px;
+    border: 2px solid #0e1116;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a303a;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .label-caps {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #8a8e93;
+  }
+
+  .divider-h {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #2a303a, transparent);
+  }
+
+  /* Focus ring accent */
+  .focus-accent:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #0e1116, 0 0 0 3px #f8a71a;
+  }
+}
