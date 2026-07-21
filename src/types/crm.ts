@@ -55,6 +55,10 @@ export interface Interaction {
   kind: InteractionKind;
   note: string;
   at: string; // ISO
+  /** true = realizada (reunião aconteceu); undefined = agendada/pendente */
+  realizada?: boolean;
+  /** marcada como no-show pelo usuário */
+  noShow?: boolean;
 }
 
 export interface Lead {
@@ -70,6 +74,13 @@ export interface Lead {
   order: number;
   createdAt: string; // ISO
   movedAt: string; // ISO — última troca de coluna
+  /** Próximo passo: data agendada + descrição curta */
+  nextStepAt?: string; // ISO
+  nextStepNote?: string;
+  /** Sinal de "há mensagem/interação não lida" no card */
+  unread?: boolean;
+  /** Notas gerais (rich text simples) */
+  notas?: string;
 }
 
 export interface CRMState {

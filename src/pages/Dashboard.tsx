@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Info } from 'lucide-react';
 import DashKpiCard from '../components/dashboard/DashKpiCard';
 import TrafficLineChart from '../components/dashboard/TrafficLineChart';
 import LeadSourceDonut from '../components/dashboard/LeadSourceDonut';
@@ -27,8 +28,7 @@ export default function Dashboard() {
           <p className="label-caps text-accent">Dashboard</p>
           <h1 className="font-display text-4xl mt-1">Ecossistema digital</h1>
           <p className="text-sm text-dark-text-dim mt-2 max-w-xl">
-            Site, Google Meu Negócio e Google Ads em um único painel.
-            Comparativo mensal em cada card.
+            Site, Google Meu Negócio e Google Ads em um único painel. Comparativo mensal em cada card.
           </p>
         </div>
         <div className="flex items-center gap-2 text-[11px] tracking-widest uppercase text-dark-text-dim border border-dark-border rounded-sm px-3 py-2">
@@ -72,7 +72,11 @@ export default function Dashboard() {
 
       {/* Row 2 — table + events */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-        <div className="xl:col-span-2">
+        <div className="xl:col-span-2 space-y-2">
+          <p className="flex items-center gap-2 text-[11px] text-dark-text-mute">
+            <Info size={11} />
+            Dados demo — conecte Google Ads pra números reais.
+          </p>
           <CampaignsTable data={CAMPAIGNS_SEED} />
         </div>
         <div>

@@ -26,9 +26,6 @@ export default function HomeGreeting() {
       <h1 className="font-display text-5xl leading-[1.05] mt-3">
         {saudacao()}, Alessandra.
       </h1>
-      <p className="text-dark-text-dim mt-4 max-w-lg text-[15px] leading-relaxed">
-        Um panorama rápido do escritório, e o atalho pras ferramentas do dia.
-      </p>
     </motion.div>
   );
 }

@@ -54,6 +54,12 @@
     letter-spacing: -0.01em;
   }
 
+  .font-editorial {
+    font-family: 'Italiana', serif;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
   .label-caps {
     font-family: 'Manrope', sans-serif;
     font-size: 11px;

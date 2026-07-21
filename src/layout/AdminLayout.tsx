@@ -1,14 +1,16 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Sidebar from './Sidebar';
+import CursorSpotlight from '../components/ui/CursorSpotlight';
 
 export default function AdminLayout() {
   const location = useLocation();
 
   return (
-    <div className="flex min-h-screen bg-dark-900 text-dark-text">
+    <div className="relative flex min-h-screen bg-dark-900 text-dark-text">
+      <CursorSpotlight />
       <Sidebar />
-      <main className="flex-1 overflow-x-hidden">
+      <main className="relative flex-1 overflow-x-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}

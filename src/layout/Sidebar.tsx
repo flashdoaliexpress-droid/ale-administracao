@@ -6,6 +6,7 @@ import {
   LineChart,
   LogOut,
 } from 'lucide-react';
+import { useAuth } from '../hooks/useAuth';
 
 const links = [
   { to: '/', label: 'Início', icon: LayoutDashboard, end: true },
@@ -15,6 +16,7 @@ const links = [
 ];
 
 export default function Sidebar() {
+  const { user, signOut, configured } = useAuth();
   return (
     <aside className="w-60 shrink-0 bg-dark-950 border-r border-dark-border flex flex-col sticky top-0 h-screen">
       <div className="px-6 pt-8 pb-10">
@@ -55,12 +57,19 @@ export default function Sidebar() {
       </nav>
 
       <div className="p-3 border-t border-dark-border">
+        {configured && user && (
+          <p className="px-3 pb-2 text-[10px] text-dark-text-mute truncate" title={user.email ?? ''}>
+            {user.email}
+          </p>
+        )}
         <button
           type="button"
-          className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-dark-text-dim hover:text-dark-text transition-colors focus-accent"
+          onClick={() => configured && signOut()}
+          disabled={!configured}
+          className="w-full flex items-center gap-3 px-3 py-2.5 text-sm text-dark-text-dim hover:text-dark-text transition-colors focus-accent disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <LogOut size={17} strokeWidth={1.75} />
-          <span>Sair</span>
+          <span>{configured ? 'Sair' : 'Modo offline'}</span>
         </button>
       </div>
     </aside>

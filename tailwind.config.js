@@ -39,6 +39,7 @@ export default {
       },
       fontFamily: {
         display: ['"Playfair Display"', 'serif'],
+        editorial: ['Italiana', 'serif'],
         body: ['Manrope', 'sans-serif'],
       },
       fontSize: {

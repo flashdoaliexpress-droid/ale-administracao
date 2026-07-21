@@ -36,16 +36,7 @@ export default function CarouselPreview({ data, scale = 0.42 }: Props) {
 
       {mode === 'navigable' ? (
         <div className="flex flex-col items-center gap-4">
-          <div className="relative flex items-center justify-center">
-            <button
-              onClick={() => setIdx((i) => Math.max(0, i - 1))}
-              disabled={clampedIdx === 0}
-              className="absolute -left-12 top-1/2 -translate-y-1/2 text-dark-text-dim hover:text-accent disabled:opacity-25 disabled:hover:text-dark-text-dim transition-colors focus-accent p-2"
-              aria-label="Anterior"
-            >
-              <ChevronLeft size={22} />
-            </button>
-
+          <div className="relative">
             <div
               className="relative border border-dark-border overflow-hidden shadow-card-dark"
               style={{ width: w, height: h }}
@@ -69,13 +60,22 @@ export default function CarouselPreview({ data, scale = 0.42 }: Props) {
               </AnimatePresence>
             </div>
 
+            {/* Setas sobre o canvas — visíveis mesmo em containers apertados */}
+            <button
+              onClick={() => setIdx((i) => Math.max(0, i - 1))}
+              disabled={clampedIdx === 0}
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-dark-950/70 backdrop-blur border border-dark-border text-dark-text hover:text-accent hover:border-accent disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center focus-accent"
+              aria-label="Anterior"
+            >
+              <ChevronLeft size={18} />
+            </button>
             <button
               onClick={() => setIdx((i) => Math.min(total - 1, i + 1))}
               disabled={clampedIdx === total - 1}
-              className="absolute -right-12 top-1/2 -translate-y-1/2 text-dark-text-dim hover:text-accent disabled:opacity-25 disabled:hover:text-dark-text-dim transition-colors focus-accent p-2"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-dark-950/70 backdrop-blur border border-dark-border text-dark-text hover:text-accent hover:border-accent disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center focus-accent"
               aria-label="Próximo"
             >
-              <ChevronRight size={22} />
+              <ChevronRight size={18} />
             </button>
           </div>
 

@@ -1,6 +1,6 @@
 import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import type { ColumnId, Lead } from '../../types/crm';
+import type { ColumnId, Lead, Interaction } from '../../types/crm';
 import LeadCard from './LeadCard';
 
 interface Props {
@@ -8,10 +8,11 @@ interface Props {
   label: string;
   hint?: string;
   leads: Lead[];
+  interactionsByLead: Map<string, Interaction[]>;
   onOpenLead: (lead: Lead) => void;
 }
 
-export default function KanbanColumn({ columnId, label, hint, leads, onOpenLead }: Props) {
+export default function KanbanColumn({ columnId, label, hint, leads, interactionsByLead, onOpenLead }: Props) {
   const { setNodeRef, isOver } = useDroppable({ id: columnId });
 
   return (
@@ -34,7 +35,12 @@ export default function KanbanColumn({ columnId, label, hint, leads, onOpenLead 
         <SortableContext items={leads.map((l) => l.id)} strategy={verticalListSortingStrategy}>
           <div className="flex flex-col gap-2">
             {leads.map((lead) => (
-              <LeadCard key={lead.id} lead={lead} onOpen={onOpenLead} />
+              <LeadCard
+                key={lead.id}
+                lead={lead}
+                interactions={interactionsByLead.get(lead.id) ?? []}
+                onOpen={onOpenLead}
+              />
             ))}
             {leads.length === 0 && (
               <div className="text-[11px] text-dark-text-mute px-2 py-8 text-center border border-dashed border-dark-border/70 rounded-sm">
